@@ -95,8 +95,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (min-width:800px){.price{grid-template-columns:1fr auto;align-items:center}}
 .price .big{font-family:var(--display);font-size:3rem;line-height:1}
 .price .btn{background:var(--amber);border-color:var(--amber);color:#1b1404}
-.hfoot{max-width:1320px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);padding-top:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
-.hf-top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}.hf-links{display:flex;gap:6px 18px;flex-wrap:wrap}.hf-links a{color:inherit;font-weight:600}.hf-links a:hover{color:var(--ink)}.hf-legal{margin:0;font-size:.8rem}
+.hfoot{max-width:1320px;margin:0 auto;padding:40px clamp(16px,4vw,56px) calc(18px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+.hf-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:28px 48px;align-items:start}
+.hf-brand p{margin:12px 0 0;max-width:36ch;line-height:1.55}
+.hf-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.hf-col h4{margin:0 0 2px;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:700}
+.hf-col a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:26px}.hf-col a:hover{color:var(--ink)}.hf-col a svg{flex:none;opacity:.8}
+.hf-bottom{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;font-size:.8rem}
+@media(max-width:760px){.hfoot{padding-top:32px}.hf-grid{grid-template-columns:1fr;gap:26px}.hf-links{flex-direction:row;flex-wrap:wrap;gap:8px 22px}.hf-links h4{flex-basis:100%}.hf-bottom{margin-top:26px}}
 
 /* ---------- sign in ---------- */
 .auth{min-height:100%;display:grid;place-items:center;padding:24px 16px}
@@ -933,7 +939,7 @@ function homeView(){
   <section class="sec" id="faq"><div class="sec-h"><p class="eyebrow">Questions</p><h2 class="sh">Frequently asked</h2></div>
     <div class="faq">${FAQ.map(([q,a])=>`<details class="reveal"><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join("")}</div></section>
   <section class="cta-band">${BLUEPRINT}<div class="cta-in"><h2>Every stage, on record. Put your next site on TrailConstruct.</h2><p>Set up a project in five minutes and send your first investor update this week.</p><div class="actions"><a class="btn amber lg" href="#signup">Get started</a><a class="btn outline lg" href="#demo">Take the product tour</a></div></div></section>
-  <footer class="hfoot"><div class="hf-top"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><nav class="hf-links" aria-label="Footer"><a href="tel:${LEGAL_TEL.replace(/\s/g,"")}">${LEGAL_TEL}</a><a href="mailto:${LEGAL_MAIL}">${LEGAL_MAIL}</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?`<a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</nav></div><p class="hf-legal">Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria</p></footer>`;
+  <footer class="hfoot"><div class="hf-grid"><div class="hf-brand"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><p>Construction tracking for developers, site engineers and investors in Nigeria. Every stage, on record.</p></div><nav class="hf-col" aria-label="Contact"><h4>Contact</h4><a href="tel:${LEGAL_TEL.replace(/\s/g,"")}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>${LEGAL_TEL}</a><a href="mailto:${LEGAL_MAIL}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>${LEGAL_MAIL}</a></nav><nav class="hf-col hf-links" aria-label="Company"><h4>Company</h4><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></div><div class="hf-bottom"><span>© 2026 ${LEGAL_CO} · ${LEGAL_RC}</span><span>Nigeria</span></div></footer>`;
 }
 const FEED=["Eng. on site posted: tiling done in Block A","Developer sent an update with 4 photos","Investor downloaded the weekly PDF report","Checklist: sanitary fittings, Block B ✓","Weekly report received from site"];
 
