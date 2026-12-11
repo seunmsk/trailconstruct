@@ -95,7 +95,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (min-width:800px){.price{grid-template-columns:1fr auto;align-items:center}}
 .price .big{font-family:var(--display);font-size:3rem;line-height:1}
 .price .btn{background:var(--amber);border-color:var(--amber);color:#1b1404}
-.hfoot{max-width:1320px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);padding-top:24px;padding-bottom:48px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+.hfoot{max-width:1320px;margin:0 auto;padding-left:clamp(16px,4vw,56px);padding-right:clamp(16px,4vw,56px);padding-top:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line)}
+.hf-top{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}.hf-links{display:flex;gap:6px 18px;flex-wrap:wrap}.hf-links a{color:inherit;font-weight:600}.hf-links a:hover{color:var(--ink)}.hf-legal{margin:0;font-size:.8rem}
 
 /* ---------- sign in ---------- */
 .auth{min-height:100%;display:grid;place-items:center;padding:24px 16px}
@@ -932,7 +933,7 @@ function homeView(){
   <section class="sec" id="faq"><div class="sec-h"><p class="eyebrow">Questions</p><h2 class="sh">Frequently asked</h2></div>
     <div class="faq">${FAQ.map(([q,a])=>`<details class="reveal"><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join("")}</div></section>
   <section class="cta-band">${BLUEPRINT}<div class="cta-in"><h2>Every stage, on record. Put your next site on TrailConstruct.</h2><p>Set up a project in five minutes and send your first investor update this week.</p><div class="actions"><a class="btn amber lg" href="#signup">Get started</a><a class="btn outline lg" href="#demo">Take the product tour</a></div></div></section>
-  <footer class="hfoot"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><span>Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?` · <a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</span></footer>`;
+  <footer class="hfoot"><div class="hf-top"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><nav class="hf-links" aria-label="Footer"><a href="#privacy">Privacy</a><a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?`<a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</nav></div><p class="hf-legal">Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria</p></footer>`;
 }
 const FEED=["Eng. on site posted: tiling done in Block A","Developer sent an update with 4 photos","Investor downloaded the weekly PDF report","Checklist: sanitary fittings, Block B ✓","Weekly report received from site"];
 
