@@ -932,7 +932,7 @@ function homeView(){
   <section class="sec" id="faq"><div class="sec-h"><p class="eyebrow">Questions</p><h2 class="sh">Frequently asked</h2></div>
     <div class="faq">${FAQ.map(([q,a])=>`<details class="reveal"><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join("")}</div></section>
   <section class="cta-band">${BLUEPRINT}<div class="cta-in"><h2>Every stage, on record. Put your next site on TrailConstruct.</h2><p>Set up a project in five minutes and send your first investor update this week.</p><div class="actions"><a class="btn amber lg" href="#signup">Get started</a><a class="btn outline lg" href="#demo">Take the product tour</a></div></div></section>
-  <footer class="hfoot"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><span>Every stage, on record. · Lagos, Nigeria · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?` · <a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</span></footer>`;
+  <footer class="hfoot"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><span>Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?` · <a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</span></footer>`;
 }
 const FEED=["Eng. on site posted: tiling done in Block A","Developer sent an update with 4 photos","Investor downloaded the weekly PDF report","Checklist: sanitary fittings, Block B ✓","Weekly report received from site"];
 
@@ -1548,23 +1548,25 @@ function verifyForm(m){modal(`<h2>Record verification</h2><p class="small muted"
 
 
 /* ---------- privacy policy and terms (DRAFT: have a Nigerian lawyer review before launch) ---------- */
-const LEGAL_CO="Trail Construct Limited",LEGAL_ADDR="Surulere, Lagos",LEGAL_MAIL="hello@trailconstruct.com",LEGAL_DATE="17 November 2026";
+const LEGAL_CO="Trail Construct Limited",LEGAL_RC="RC 10065157",LEGAL_ADDR="Surulere, Lagos",LEGAL_MAIL="hello@trailconstruct.com",LEGAL_DATE="11 December 2026";
 function legalView(which){
   const top=`<nav class="nav" style="background:var(--deep)"><a class="brand" href="#home">${MARK}<span>Trail<span class="wm2">Construct</span></span></a><span class="sp"></span><a class="btn sm" href="#home">Back</a></nav>`;
   const priv=`<h1>Privacy policy</h1><p class="muted">Last updated ${LEGAL_DATE}</p>
-<p>TrailConstruct is run by ${LEGAL_CO}, ${LEGAL_ADDR} ("we"). This policy explains what personal data we collect when you use TrailConstruct, why, and your rights under the Nigeria Data Protection Act 2023.</p>
+<p>TrailConstruct is run by ${LEGAL_CO} (${LEGAL_RC}), a company registered in Nigeria under the Companies and Allied Matters Act 2020, of ${LEGAL_ADDR} ("we"). This policy explains what personal data we collect when you use TrailConstruct, why, and your rights under the Nigeria Data Protection Act 2023.</p>
 <h2>What we collect</h2><ul>
 <li><b>Account details:</b> your name, email address and password (stored only in scrambled, hashed form).</li>
 <li><b>Project information you or your team add:</b> project details, site address and map pin, daily updates, weekly reports, budgets, materials, investor updates and payment milestones.</li>
 <li><b>Site photos and their location:</b> photos taken in the app, with the time and GPS location from the photo or your phone, used to check the photo was taken live on site.</li>
 <li><b>Your phone's location:</b> only when you take a site photo or choose "Use my current location", and only with your permission.</li>
+<li><b>Materials and purchases:</b> material requests, approvals, deliveries and petty-cash purchases your team records, including photos of receipts or waybills.</li>
+<li><b>Payments:</b> the plan, amount and reference of payments you make to us. We don't collect or store card or bank account numbers.</li>
 <li><b>Enquiries:</b> what you send through our contact form.</li>
 <li><b>Technical data:</b> a sign-in cookie to keep you signed in, and basic server logs for security.</li></ul>
 <h2>Why we use it</h2><ul>
 <li>To run the service you signed up for: your workspaces, team invites, reports and PDFs (contract).</li>
 <li>To check site photos against the site location (your consent, which you can withdraw in your phone settings).</li>
 <li>To keep accounts secure and prevent misuse (legitimate interest).</li>
-<li>To reply to enquiries and send service emails such as invites (contract or legitimate interest).</li></ul>
+<li>To reply to enquiries and send service emails such as invites, alerts, reminders, daily summaries and payment receipts (contract or legitimate interest). You can ask us to stop non-essential emails at any time.</li></ul>
 <p>We don't sell your data or use it for advertising.</p>
 <h2>Who can see it</h2>
 <p>Inside a project, people see only what their role allows. Developers see everything on their projects, site engineers see site records, and investors see only the updates and photos the developer chooses to share. We use these service providers to run TrailConstruct: Cloudflare (hosting, database and photo storage), Google (address search and maps) and Resend (email). They may process data outside Nigeria, under contracts that protect it.</p>
@@ -1577,15 +1579,17 @@ function legalView(which){
 <h2>Changes</h2><p>If we change this policy we'll update the date above, and tell you in the app if the change is significant.</p>
 <h2>Contact</h2><p>${LEGAL_MAIL}</p>`;
   const terms=`<h1>Terms of use</h1><p class="muted">Last updated ${LEGAL_DATE}</p>
-<p>These terms are an agreement between you and ${LEGAL_CO} ("we") for using TrailConstruct. By creating an account you accept them.</p>
+<p>These terms are an agreement between you and ${LEGAL_CO} (${LEGAL_RC}), a company registered in Nigeria, of ${LEGAL_ADDR} ("we"), for using TrailConstruct. By creating an account you accept them.</p>
 <h2>The service</h2><p>TrailConstruct helps developers, site engineers and investors record and follow construction progress. We may improve or change features over time.</p>
 <h2>Your account</h2><p>You must be 18 or over and give accurate details. Keep your password private. You're responsible for what happens under your account.</p>
 <h2>Projects and roles</h2><p>The developer who creates a project controls it: who is invited, what role they have and what investors see. Developers are responsible for removing people who should no longer have access.</p>
 <h2>Your content</h2><p>You own what you upload. You give us permission to store, process and show it to the people on your project so the service works. Don't upload anything you don't have the right to share, or anything unlawful.</p>
 <h2>Site records</h2><p>To keep project history trustworthy, daily updates and store records lock 24 hours after posting, and weekly reports after 7 days. After that they can't be edited or deleted, except by deleting the whole project.</p>
+<h2>Materials, purchases and reminders</h2><p>TrailConstruct records material requests, approvals, deliveries and petty-cash purchases that your team enters. We don't buy, hold, pay for or deliver materials, and we aren't a party to any purchase between you and a supplier. Reminders and alerts (by email, in the app, or through other channels you turn on) are there to help, but you remain responsible for acting on requests and deadlines on time.</p>
 <h2>What TrailConstruct is not</h2><p>TrailConstruct is a record-keeping tool. It doesn't inspect, certify or guarantee construction work, materials, costs or schedules. Location checks on photos are a strong signal but not proof; phones and GPS can be wrong. Progress figures come from what your team enters. For structural, legal or financial decisions, rely on qualified professionals and your own checks.</p>
 <h2>Fair use</h2><p>Don't misuse the service: no attempts to access other people's projects, overload or attack the system, or upload false or misleading records.</p>
 <h2>Plans and payment</h2><p>Paid plans are charged as shown on our pricing page when billing starts, plus 7.5% VAT. Each new project starts with a 3-month pilot, paid upfront. After the pilot you can continue monthly or yearly, or stop; payments already made are not refunded. We'll tell you before any price change takes effect.</p><p>Payment is by bank transfer for now, confirmed by us within working hours. A new project can be used for 7 days while its first payment is confirmed. If a project isn't paid by then, or a paid period ends and isn't renewed within 3 days, the project becomes read-only: nobody can post, but nothing is deleted, and posting comes back once payment is confirmed.</p>
+<h2>Free trials and offers</h2><p>From time to time we may offer a free trial or a discount on a project. The length and terms of each offer are what we tell you in writing when we make it. When a free trial ends, you can continue on a paid plan. If you don't, the project becomes read-only as described above, and nothing is deleted. We may end an offer for new sign-ups at any time, but not for a trial that has already started.</p>
 <h2>Ending use</h2><p>You can delete your account at any time. We may suspend accounts that break these terms or put others at risk.</p>
 <h2>Liability</h2><p>We provide TrailConstruct "as is" and work to keep it available and accurate, but can't promise it will always be uninterrupted or error-free. As far as the law allows, we aren't liable for indirect losses, and our total liability is limited to what you paid us in the 12 months before the claim.</p>
 <h2>Law</h2><p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Lagos State have jurisdiction.</p>
