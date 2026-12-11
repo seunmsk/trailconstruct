@@ -933,7 +933,7 @@ function homeView(){
   <section class="sec" id="faq"><div class="sec-h"><p class="eyebrow">Questions</p><h2 class="sh">Frequently asked</h2></div>
     <div class="faq">${FAQ.map(([q,a])=>`<details class="reveal"><summary>${esc(q)}</summary><p class="muted">${esc(a)}</p></details>`).join("")}</div></section>
   <section class="cta-band">${BLUEPRINT}<div class="cta-in"><h2>Every stage, on record. Put your next site on TrailConstruct.</h2><p>Set up a project in five minutes and send your first investor update this week.</p><div class="actions"><a class="btn amber lg" href="#signup">Get started</a><a class="btn outline lg" href="#demo">Take the product tour</a></div></div></section>
-  <footer class="hfoot"><div class="hf-top"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><nav class="hf-links" aria-label="Footer"><a href="#privacy">Privacy</a><a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?`<a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</nav></div><p class="hf-legal">Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria</p></footer>`;
+  <footer class="hfoot"><div class="hf-top"><span class="brand" style="font-size:1.1rem">${MARK}<span>Trail<span class="wm2">Construct</span></span></span><nav class="hf-links" aria-label="Footer"><a href="tel:${LEGAL_TEL.replace(/\s/g,"")}">${LEGAL_TEL}</a><a href="mailto:${LEGAL_MAIL}">${LEGAL_MAIL}</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a>${S.cfg&&S.cfg.whatsapp?`<a href="https://wa.me/${esc(S.cfg.whatsapp.replace(/\D/g,""))}" target="_blank" rel="noopener">Chat on WhatsApp</a>`:""}</nav></div><p class="hf-legal">Every stage, on record. · © 2026 ${LEGAL_CO} · ${LEGAL_RC} · Lagos, Nigeria</p></footer>`;
 }
 const FEED=["Eng. on site posted: tiling done in Block A","Developer sent an update with 4 photos","Investor downloaded the weekly PDF report","Checklist: sanitary fittings, Block B ✓","Weekly report received from site"];
 
@@ -1549,7 +1549,7 @@ function verifyForm(m){modal(`<h2>Record verification</h2><p class="small muted"
 
 
 /* ---------- privacy policy and terms (DRAFT: have a Nigerian lawyer review before launch) ---------- */
-const LEGAL_CO="Trail Construct Limited",LEGAL_RC="RC 10065157",LEGAL_ADDR="Surulere, Lagos",LEGAL_MAIL="hello@trailconstruct.com",LEGAL_DATE="11 December 2026";
+const LEGAL_CO="Trail Construct Limited",LEGAL_RC="RC 10065157",LEGAL_ADDR="Surulere, Lagos",LEGAL_MAIL="hello@trailconstruct.com",LEGAL_TEL="+234 901 139 1871",LEGAL_DATE="11 December 2026";
 function legalView(which){
   const top=`<nav class="nav" style="background:var(--deep)"><a class="brand" href="#home">${MARK}<span>Trail<span class="wm2">Construct</span></span></a><span class="sp"></span><a class="btn sm" href="#home">Back</a></nav>`;
   const priv=`<h1>Privacy policy</h1><p class="muted">Last updated ${LEGAL_DATE}</p>
@@ -1578,7 +1578,7 @@ function legalView(which){
 <h2>Security</h2><p>Data is sent over encrypted connections, passwords are hashed, photos are only shown to project members, and each request is checked against your role.</p>
 <h2>Children</h2><p>TrailConstruct is for people aged 18 and over.</p>
 <h2>Changes</h2><p>If we change this policy we'll update the date above, and tell you in the app if the change is significant.</p>
-<h2>Contact</h2><p>${LEGAL_MAIL}</p>`;
+<h2>Contact</h2><p>${LEGAL_MAIL} · <a href="tel:${LEGAL_TEL.replace(/\s/g,"")}">${LEGAL_TEL}</a></p>`;
   const terms=`<h1>Terms of use</h1><p class="muted">Last updated ${LEGAL_DATE}</p>
 <p>These terms are an agreement between you and ${LEGAL_CO} (${LEGAL_RC}), a company registered in Nigeria, of ${LEGAL_ADDR} ("we"), for using TrailConstruct. By creating an account you accept them.</p>
 <h2>The service</h2><p>TrailConstruct helps developers, site engineers and investors record and follow construction progress. We may improve or change features over time.</p>
@@ -1594,7 +1594,7 @@ function legalView(which){
 <h2>Ending use</h2><p>You can delete your account at any time. We may suspend accounts that break these terms or put others at risk.</p>
 <h2>Liability</h2><p>We provide TrailConstruct "as is" and work to keep it available and accurate, but can't promise it will always be uninterrupted or error-free. As far as the law allows, we aren't liable for indirect losses, and our total liability is limited to what you paid us in the 12 months before the claim.</p>
 <h2>Law</h2><p>These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Lagos State have jurisdiction.</p>
-<h2>Contact</h2><p>${LEGAL_MAIL}</p>`;
+<h2>Contact</h2><p>${LEGAL_MAIL} · <a href="tel:${LEGAL_TEL.replace(/\s/g,"")}">${LEGAL_TEL}</a></p>`;
   return top+`<main class="legal">${which==="privacy"?priv:terms}</main>`;
 }
 /* offline outbox: updates AND their photos are kept on the phone until there's signal */

@@ -34,10 +34,10 @@ const ALERT_TO_DEFAULT = "hello@trailconstruct.com";
 const BANK_DEFAULT = { bank: "Wema Bank", name: "Eppcheck Technologies Ltd", number: "0126784194" };
 // Settings the admin can change: bank details, homepage notice, WhatsApp number.
 async function getSettings(env) {
-  const out = { bank: { ...BANK_DEFAULT }, announcement: "", whatsapp: "" };
+  const out = { bank: { ...BANK_DEFAULT }, announcement: "", whatsapp: "2349011391871" }; // official number unless changed in admin settings
   try {
     const r = await env.DB.prepare("SELECT key, value FROM settings").all();
-    for (const x of r.results || []) { try { const v = JSON.parse(x.value); if (x.key === "bank" && v && v.number) out.bank = v; else if (x.key in out) out[x.key] = v; } catch (e) {} }
+    for (const x of r.results || []) { try { const v = JSON.parse(x.value); if (x.key === "bank" && v && v.number) out.bank = v; else if (x.key in out && (x.key !== "whatsapp" || v)) out[x.key] = v; } catch (e) {} }
   } catch (e) {}
   return out;
 }
